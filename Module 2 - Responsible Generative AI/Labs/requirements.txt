@@ -7,3 +7,4 @@ strands-agents==1.63.0
 pandas
 matplotlib
 ipywidgets
+accelerate
