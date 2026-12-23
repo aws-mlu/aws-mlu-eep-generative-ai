@@ -129,6 +129,8 @@ def invoke_nova(
             }
       ]
     inf_params = {"maxTokens": max_tokens, "topP": top_p, "temperature": temperature}
+    if stop_sequences:
+        inf_params["stopSequences"] = stop_sequences
     #print(">>>> messages", messages)
     #print(">>>> top_p", top_p)
     #print(">>>> inf_params", inf_params)

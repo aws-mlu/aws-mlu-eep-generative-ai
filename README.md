@@ -110,7 +110,7 @@ git clone [repository-url]
 - Jupyter Notebook environment
 - AWS CLI configured with appropriate credentials
 - Amazon Bedrock access
-- Required Python packages (specified within the notebooks)
+- Required Python packages (listed in the `Labs/requirements.txt` file of each module)
 
 3. Start Learning:
 - Begin with the presentation materials in the Lessons folder
@@ -118,6 +118,27 @@ git clone [repository-url]
 - Each notebook is self-contained with all necessary instructions and explanations
 
 **Note**: The Jupyter notebooks will run anywhere you have Jupyter correctly configured, however the notebooks in this repo are designed to run on Amazon SageMaker using the `conda_python3` kernel.
+
+### Running outside SageMaker
+
+To run the labs on your own computer, install Jupyter and the packages of the module you are working on. Use one virtual environment per module, because the modules pin different package versions.
+
+```bash
+# Example for Module 1. Repeat with another environment name and requirements file for Modules 2 and 3.
+python3 -m venv .venv-module1
+source .venv-module1/bin/activate          # On Windows: .venv-module1\Scripts\activate
+pip install jupyterlab
+pip install -r "Module 1 - Fundamentals of Generative AI/Labs/requirements.txt"
+jupyter lab
+```
+
+The requirements files for the other modules are:
+- `Module 2 - Responsible Generative AI/Labs/requirements.txt`
+- `Module 3 - Building Applications with Foundation Models/Labs/requirements.txt`
+
+You also need:
+- AWS credentials configured on your computer (for example with `aws configure` or `aws sso login`), for an account with Amazon Bedrock access. Some labs call specific AWS Regions, such as `us-east-1` and `us-west-2`.
+- If you use Visual Studio Code instead of JupyterLab, install the Python and Jupyter extensions and select the virtual environment as the kernel. Visual Studio Code offers to install `ipykernel` if it is missing.
 
 ## Additional Resources
 

@@ -430,11 +430,11 @@ lab5b_question2 = Quiz(
 
 lab5c_question1 = Quiz(
     question={
-        "question": "Why are we using the Stability AI model in this lab?", "options":[
-            "Text Generation",
-            "Image Generation",
-            "Logical Reasoning",
-            "Math Operations",
+        "question": "Which model does the image_comparison tool use to compare two product images?", "options":[
+            "Amazon Nova Micro",
+            "Amazon Nova Lite",
+            "Amazon Titan Text Embeddings V2",
+            "Stability AI Stable Diffusion 3.5 Large",
         ],
         "correctIndex": 1,
     }

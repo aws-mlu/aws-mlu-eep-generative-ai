@@ -47,7 +47,8 @@ def validate_model_access(model_id):
         bedrock_runtime.converse(**request)
         return True
     except ClientError as error:
-        if error.response['Error']['Code'] == 'AccessDeniedException':
+        # ResourceNotFoundException: Bedrock blocks Legacy models for accounts that have not used them in 30 days
+        if error.response['Error']['Code'] in ('AccessDeniedException', 'ResourceNotFoundException'):
             return False
         else:
             raise error
